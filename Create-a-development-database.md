@@ -10,7 +10,7 @@ This article shows how to create a Docker image of your SQL Server database in a
 
 # Export the database definition
 
-In this step, we will extract all the SQL statements necessary to recreate your production database, but without any data.<br/>
+In this section, we will extract all the SQL statements necessary to recreate your production database, but without any data.<br/>
 The end result will be one large .sql file.
 
 * Open SQL Server Management Studio and connect to your production database or to a copy of the database.
@@ -38,7 +38,7 @@ The end result will be one large .sql file.
 
 # Create your development database
 
-This step will create a copy of your production database, but without any data, in a Docker container.<br/>
+This section will create a copy of your production database, but without any data, in a Docker container.<br/>
 **Important: Before you proceed, make sure you are no longer connected to your production environment.**
 
 * Run the following command to create an empty SQL Server database in Docker.<br/>Pick your own password, but make sure it matches the requirements, otherwise your database will not start: "_The password must be at least 8 characters long and contain characters from three of the following four sets: Uppercase letters, Lowercase letters, Base 10 digits, and Symbols._"
@@ -53,7 +53,7 @@ docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=abcdfG0!" -p 1433:1433  --na
 
 # Create a Docker image
 
-In this step, you will store the image of your development database in the cloud.<br/>
+In this section, you will store the image of your development database in the cloud.<br/>
 The instructions are specific to the Docker Hub, because it is the easiest way to store a private image for free, but you should research which provider works best for you and your team.
 
 | Provider       | Link                                                          |
