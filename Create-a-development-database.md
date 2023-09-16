@@ -1,13 +1,14 @@
 To use DbPop, you will need an empty copy of your production database.
 
 This article shows how to create a Docker image of your SQL Server database in a few steps:
+<!-- TOC -->
+* [Export the database definition](#export-the-database-definition)
+* [Create your development database](#create-your-development-database)
+* [Create a Docker image](#create-a-docker-image)
+* [Verify that your image is working](#verify-that-your-image-is-working)
+<!-- TOC -->
 
-1. Export the definition of your production database, without data, into one big SQL file.
-2. Create an empty copy of your production database in Docker using the SQL file.
-3. Create a Docker image of that development database, and store it in the cloud.
-4. Run your development database.
-
-# 1. Export the database definition
+# Export the database definition
 
 In this step, we will extract all the SQL statements necessary to recreate your production database, but without any data.<br/>
 The end result will be one large .sql file.
@@ -35,7 +36,7 @@ The end result will be one large .sql file.
 * Press OK on the "Advanced Scripting Options", then Next to advance to the "Summary" panel.
 * Press Next to generate the SQL file.
 
-# 2. Create your development database
+# Create your development database
 
 This step will create a copy of your production database, but without any data, in a Docker container.<br/>
 **Important: Before you proceed, make sure you are no longer connected to your production environment.**
@@ -50,7 +51,7 @@ docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=abcdfG0!" -p 1433:1433  --na
 * Open the script that has been generated from your production database and click the "Execute" button.
   <img width="989" alt="image" src="https://github.com/cdandoy/DbPop/assets/2804807/377b3bea-4354-41a1-baa3-bb7e276d08b5">
 
-# 3. Create a Docker image
+# Create a Docker image
 
 In this step, you will store the image of your development database in the cloud.<br/>
 The instructions are specific to the Docker Hub, because it is the easiest way to store a private image for free, but you should research which provider works best for you and your team.
@@ -89,7 +90,7 @@ docker commit dbpop-database <your-account>/my-dev-database
 docker push <your-account>/my-dev-database
 ```
 
-# 4. Verify that your image is working
+# Verify that your image is working
 
 * We want to start with a clean slate: delete the development container:
 
