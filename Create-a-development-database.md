@@ -1,5 +1,4 @@
-To use DbPop, you will need an empty copy of your production database.
-
+To use DbPop, you will need an empty copy of your production database.<br/>
 This article shows how to create a Docker image of your SQL Server database in a few steps:
 <!-- TOC -->
 * [Export the database definition](#export-the-database-definition)
